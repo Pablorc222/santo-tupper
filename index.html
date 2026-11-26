@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santo Tupper · Comida casera</title>
+<meta name="description" content="Santo Tupper: comida casera para llevar en Santa Úrsula, Tenerife. Encargos por WhatsApp al 642 009 285.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Kaushan+Script&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, cercana y con orgullo de casa; un local de barrio que huele a guiso.
+   IDEA: la pizarra de un mostrador de comida casera, con su sello dorado de "Santo".
+   PICTURE: huecos de foto enmarcados en dorado para el local y los platos.
+   COLOUR and TYPE: negro tostado de su logo, dorado de apoyo, naranja fuego de acento; Cinzel + Kaushan Script + Outfit.
+   LAYOUT: hero con cuenta atrás, cómo encargar, carta con pedido a WhatsApp, galería, dónde estamos. */
+:root{color-scheme:dark;--bg:#130e0b;--bg2:#1c1511;--card:#231a15;--ink:#f6ece0;--soft:#c9b8a6;
+  --gold:#e0ad55;--gold2:#b9853a;--fire:#f07a1a;--red:#c8321f;--line:#3a2c22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:500}
+h2{font:700 clamp(32px,4.4vw,50px)/1.05 Cinzel,Georgia,serif;letter-spacing:.01em}
+h3{font:500 24px Cinzel,Georgia,serif}
+p{margin:0}a{color:inherit}
+.script{font-family:"Kaushan Script",cursive;font-weight:400;color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.lead{color:var(--soft);max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;text-decoration:none;font:500 15.5px Outfit,sans-serif;cursor:pointer;border:1px solid var(--gold);transition:.2s}
+.btn.fill{background:linear-gradient(180deg,var(--fire),#d9600d);border-color:transparent;color:#fff;box-shadow:0 10px 30px -12px rgba(240,122,26,.7)}
+.btn.fill:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:rgba(224,173,85,.1)}
+.btn svg{width:19px;height:19px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(19,14,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:700 11px Cinzel,serif;color:var(--gold);background:radial-gradient(circle at 50% 35%,#2b1f17,#0c0907)}
+.brand b{display:block;font:700 20px/1 Cinzel,serif;color:var(--gold);letter-spacing:.06em}
+.brand small{font-size:12.5px;color:var(--soft)}
+.links{display:flex;gap:4px 24px;flex-wrap:wrap;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--soft);padding:10px 0}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:42px;padding:0 20px;color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--fire);border:1px solid rgba(240,122,26,.45);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--fire);box-shadow:0 0 0 0 rgba(240,122,26,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(240,122,26,0)}100%{box-shadow:0 0 0 0 rgba(240,122,26,0)}}
+h1{font:700 clamp(50px,8vw,96px)/.95 Cinzel,Georgia,serif;letter-spacing:.02em;color:var(--ink)}
+h1 .script{display:block;font-size:.62em;margin-top:6px;letter-spacing:0}
+.hero .lead{font-size:18.5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.count{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap;align-items:stretch}
+.count div{min-width:78px;padding:12px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
+.count b{display:block;font:700 clamp(28px,3.4vw,38px)/1 Cinzel,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--soft)}
+.count p{align-self:center;color:var(--soft);font-size:15px;max-width:20ch;margin-left:6px}
+
+/* huecos de foto */
+.ph{position:relative;display:grid;place-items:center;background:linear-gradient(160deg,#241a14,#17110d);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.ph:before{content:"";position:absolute;inset:14px;border:1px dashed var(--gold2);border-radius:18px;opacity:.75}
+.ph-in{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;padding:24px;color:var(--soft)}
+.ph-in svg{width:42px;height:42px;color:var(--gold);margin-bottom:4px}
+.ph-in b{font:500 clamp(20px,2.2vw,26px)/1.2 Cinzel,serif;color:var(--ink);text-wrap:balance}
+.ph-in small{font-size:14px}
+.art{aspect-ratio:4/5;max-height:640px;width:100%;border-radius:240px 240px 28px 28px}
+.art:before{border-radius:226px 226px 18px 18px}
+
+/* cómo funciona */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.how article{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.how i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(224,173,85,.12);color:var(--gold);margin-bottom:18px}
+.how i svg{width:24px;height:24px}
+.how p{color:var(--soft);margin-top:8px;font-size:16px}
+
+/* carta + pedido */
+.order{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:34px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:400 15px Outfit,sans-serif;cursor:pointer}
+.tab:hover{color:var(--ink);border-color:var(--gold2)}
+.tab[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a120c;font-weight:500}
+.board{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px)}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
+.dish:first-child{padding-top:0}.dish:last-child{border:0;padding-bottom:0}
+.dish h4{margin:0;font:500 19px Outfit,sans-serif;color:var(--ink)}
+.dish p{color:var(--soft);font-size:15px}
+.qty{display:flex;align-items:center;gap:6px;grid-row:span 2}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold2);background:transparent;color:var(--gold);font-size:20px;line-height:1;cursor:pointer}
+.qty button:hover{background:rgba(224,173,85,.12)}
+.qty output{min-width:26px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--soft);margin-top:14px}
+.cart{position:sticky;top:92px;background:linear-gradient(180deg,#2a1e16,#1d1510);border:1px solid var(--gold2);border-radius:26px;padding:clamp(20px,3vw,30px)}
+.cart h3{color:var(--gold)}
+.cart ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:15.5px}
+.cart li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.cart li span{white-space:nowrap;color:var(--gold)}
+.empty{color:var(--soft);font-size:15px;margin:14px 0}
+label{display:grid;gap:7px;font-size:14px;color:var(--soft);margin-top:12px}
+input,select,textarea{font:300 16px Outfit,sans-serif;color:var(--ink);background:#140f0c;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);outline-offset:1px}
+.cart .btn{width:100%;justify-content:center;margin-top:18px}
+.msg{margin-top:12px;font-size:14.5px;color:var(--fire);min-height:1em}
+
+/* galería */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gallery .ph{flex:0 0 clamp(220px,24vw,290px);aspect-ratio:4/5;scroll-snap-align:start;border-radius:22px}
+.gallery .ph:before{inset:10px;border-radius:14px}
+.gnav{display:flex;gap:10px}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.round svg{width:20px;height:20px}
+
+/* frase */
+.quote{text-align:center;max-width:900px;margin:0 auto}
+.quote p{font:400 clamp(40px,6vw,74px)/1.1 "Kaushan Script",cursive;color:var(--gold);text-shadow:0 0 28px rgba(240,122,26,.45)}
+.quote small{display:block;margin-top:16px;color:var(--soft);font-size:16px}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.info{display:grid;gap:22px;margin-top:28px}
+.info div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.info i{width:48px;height:48px;border-radius:50%;background:rgba(224,173,85,.12);display:grid;place-items:center;color:var(--gold)}
+.info i svg{width:21px;height:21px}
+.info b{display:block;font-weight:500;color:var(--ink)}
+.info span{color:var(--soft);font-size:15.5px}
+.info a{color:var(--gold)}
+.contact .ph{aspect-ratio:4/3;width:100%}
+
+footer{border-top:1px solid var(--line);background:#0c0907}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding:36px max(5vw,18px)}
+footer small{color:var(--soft);font-size:13.5px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
+.wa svg{width:28px;height:28px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.tag i{animation:none}html{scroll-behavior:auto}}
+
+@media(max-width:900px){
+  .hero,.order,.contact{grid-template-columns:minmax(0,1fr)}
+  .art{max-width:480px;margin:0 auto}
+  .cart{position:static}
+  .links a:not(.btn){display:none}
+}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brand small{display:none}.count div{min-width:68px}.count p{flex-basis:100%;margin:4px 0 0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z M12 12.5a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5Zm-2 0h20M9 10V8a3 3 0 0 1 6 0v2M9 4.5c0-1 1-1 1-2M14 4.5c0-1 1-1 1-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 10h8M8 12.8h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Santo Tupper, inicio">
+      <span class="seal">ST</span>
+      <span><b>SANTO TUPPER</b><small>Comida casera para llevar</small></span>
+    </a>
+    <div class="links">
+      <a href="#como">Cómo encargar</a>
+      <a href="#carta">Carta</a>
+      <a href="#donde">Dónde estamos</a>
+      <a class="btn fill js-wa" href="#carta">Encargar</a>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="tag" id="tag"><i></i><span id="tagtxt">Abrimos el 1 de diciembre</span></div>
+      <h1>Santo Tupper<span class="script">El sabor de la felicidad</span></h1>
+      <p class="lead">Comida casera de la de siempre, hecha cada día y lista para llevar. Guisos, potajes, carnes y postres caseros en Santa Úrsula. Encárgala por WhatsApp y pásate a recogerla.</p>
+      <div class="cta">
+        <a class="btn fill" href="#carta"><svg><use href="#i-bag"/></svg>Hacer mi encargo</a>
+        <a class="btn ghost js-wa" href="#carta"><svg><use href="#i-wa"/></svg>642 009 285</a>
+      </div>
+      <div class="count" id="count" aria-live="polite">
+        <div><b id="cd-d">0</b><small>días</small></div>
+        <div><b id="cd-h">0</b><small>horas</small></div>
+        <div><b id="cd-m">0</b><small>min</small></div>
+        <p id="cd-txt">para que abramos nuestras puertas</p>
+      </div>
+    </div>
+    <div class="art ph" role="img" aria-label="Insertar imagen del local">
+      <div class="ph-in"><svg><use href="#i-img"/></svg><b>Insertar imagen de vuestro local</b><small>Fachada, mostrador o plato estrella · formato vertical</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="como" class="band alt">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Encargar es <span class="script" style="font-size:1.05em">así de fácil</span></h2>
+      <p class="lead">Sin apps ni registros. Eliges, nos escribes y lo tienes listo a la hora que digas.</p>
+    </div>
+    <div class="how">
+      <article class="reveal"><i><svg><use href="#i-pot"/></svg></i><h3>Elige tus platos</h3><p>Mira la carta del día y marca las raciones que quieras para ti o para toda la familia.</p></article>
+      <article class="reveal"><i><svg><use href="#i-chat"/></svg></i><h3>Envíanos el pedido</h3><p>Se abre WhatsApp con tu encargo ya escrito. Solo tienes que darle a enviar.</p></article>
+      <article class="reveal"><i><svg><use href="#i-bag"/></svg></i><h3>Recoge y disfruta</h3><p>Pásate a la hora acordada y llévate tu comida recién hecha, calentita y en su tupper.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="carta" class="band">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Nuestra carta</h2>
+      <p class="lead">Elige categoría, suma raciones y envíanos el pedido. La carta cambia según el día y el mercado.</p>
+    </div>
+    <div class="order">
+      <div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="board" id="board" role="tabpanel"></div>
+        <p class="note">Carta de ejemplo: los platos y precios reales se actualizan con los del local.</p>
+      </div>
+      <aside class="cart" aria-label="Tu pedido">
+        <h3>Tu pedido</h3>
+        <ul id="cart"></ul>
+        <p class="empty" id="empty">Aún no has añadido nada. Pulsa + en los platos que quieras.</p>
+        <label for="o-name">Nombre<input id="o-name" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+        <label for="o-time">Hora de recogida<select id="o-time"></select></label>
+        <label for="o-note">Observaciones<textarea id="o-note" placeholder="Alergias, sin cebolla, cubiertos…"></textarea></label>
+        <a class="btn fill" id="send" href="#carta"><svg><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</a>
+        <p class="msg" id="msg" role="status"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="quote reveal">
+    <p>El sabor de la felicidad</p>
+    <small>Cocina de casa, con cariño y sin prisas, para que tú no tengas que hacerla.</small>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>Recién <span class="script" style="font-size:1.05em">salido del fuego</span></h2><p class="lead">Lo que se cocina cada día en Santo Tupper.</p></div>
+      <div class="gnav">
+        <button class="round" id="prev" aria-label="Anterior"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+        <button class="round" id="next" aria-label="Siguiente"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de platos"></div>
+    <div class="cta"><a class="btn ghost" href="https://www.instagram.com/santo_tupper/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@santo_tupper</a></div>
+  </div>
+</section>
+
+<section id="donde" class="band alt">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2>Ven a <span class="script" style="font-size:1.05em">recogerla</span></h2>
+      <p class="lead">Estamos en Santa Úrsula, Tenerife. Haz tu encargo con antelación y la tendrás lista al llegar.</p>
+      <div class="info">
+        <div><i><svg><use href="#i-pin"/></svg></i><p><b>Dirección</b><span>Santa Úrsula, Tenerife</span><br><a href="https://www.google.com/maps/search/?api=1&query=Santo+Tupper+Santa+%C3%9Arsula+Tenerife" target="_blank" rel="noopener">Cómo llegar</a></p></div>
+        <div><i><svg><use href="#i-phone"/></svg></i><p><b>Encargos</b><span>642 009 285 · por WhatsApp o llamada</span></p></div>
+        <div><i><svg><use href="#i-ig"/></svg></i><p><b>Instagram</b><span><a href="https://www.instagram.com/santo_tupper/" target="_blank" rel="noopener">@santo_tupper</a></span></p></div>
+      </div>
+    </div>
+    <div class="ph reveal" role="img" aria-label="Insertar imagen del interior">
+      <div class="ph-in"><svg><use href="#i-img"/></svg><b>Insertar imagen del interior</b><small>La pared de flores con el neón queda genial aquí</small></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="seal">ST</span><span><b>SANTO TUPPER</b><small>Comida casera para llevar</small></span></a>
+    <small>© 2026 Santo Tupper · Santa Úrsula, Tenerife · Encargos 642 009 285</small>
+  </div>
+</footer>
+
+<a class="wa js-wa" href="#carta" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+{
+  const WHATSAPP = "34642009285";
+  const OPEN = new Date("2026-12-01T00:00:00Z"); // 1 de diciembre, hora canaria
+  const waLink = m => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m);
+
+  document.querySelectorAll(".js-wa").forEach(a => {
+    a.href = waLink("¡Hola Santo Tupper! Quería hacer un encargo.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  // cuenta atrás
+  const cd = () => {
+    const ms = OPEN - Date.now();
+    if (ms <= 0) {
+      document.getElementById("count").style.display = "none";
+      document.getElementById("tagtxt").textContent = "¡Ya estamos abiertos!";
+      return;
+    }
+    document.getElementById("cd-d").textContent = Math.floor(ms / 864e5);
+    document.getElementById("cd-h").textContent = Math.floor(ms / 36e5) % 24;
+    document.getElementById("cd-m").textContent = Math.floor(ms / 6e4) % 60;
+  };
+  cd(); setInterval(cd, 30000);
+
+  // carta de ejemplo
+  const CATS = [
+    {name:"De cuchara", items:[
+      ["Potaje de berros","Con millo, costilla y gofio para acompañar."],
+      ["Garbanzas compuestas","Al estilo canario, con carne y verduras."],
+      ["Lentejas de la abuela","Con chorizo, verduras y su toque de comino."],
+      ["Puchero canario","Carne, verduras, millo y papas, como en casa."]]},
+    {name:"Carnes", items:[
+      ["Carne fiesta","Cerdo adobado con papas fritas."],
+      ["Pollo al horno","Con papas panaderas y cebolla."],
+      ["Albóndigas en salsa","Caseras, con arroz blanco."],
+      ["Ropa vieja","Garbanzos, carne mechada y pimiento."]]},
+    {name:"Pescados", items:[
+      ["Bacalao encebollado","Con papas sancochadas."],
+      ["Calamares en salsa","Guisados a fuego lento."],
+      ["Cherne con mojo","Con papas arrugadas y mojo verde."]]},
+    {name:"Guarniciones", items:[
+      ["Papas arrugadas con mojo","Mojo rojo y verde caseros."],
+      ["Ensaladilla","Receta de la casa."],
+      ["Arroz blanco","Ración para acompañar."]]},
+    {name:"Postres", items:[
+      ["Quesillo","El de toda la vida."],
+      ["Arroz con leche","Con canela y limón."],
+      ["Bienmesabe","Dulce canario de almendra."]]}
+  ];
+  const cart = new Map();
+  const tabs = document.getElementById("tabs"), board = document.getElementById("board");
+  let cur = 0;
+  tabs.innerHTML = CATS.map((c,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===0}">${c.name}</button>`).join("");
+  const render = () => {
+    tabs.querySelectorAll(".tab").forEach((t,j)=>t.setAttribute("aria-selected", j===cur));
+    board.innerHTML = CATS[cur].items.map(([n,d])=>`<div class="dish"><h4>${n}</h4>
+      <div class="qty"><button type="button" data-n="${n}" data-d="-1" aria-label="Quitar ${n}">−</button><output>${cart.get(n)||0}</output><button type="button" data-n="${n}" data-d="1" aria-label="Añadir ${n}">+</button></div>
+      <p>${d}</p></div>`).join("");
+  };
+  tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { cur = +b.dataset.i; render(); } });
+  tabs.addEventListener("keydown", e => {
+    if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+    cur = (cur + (e.key==="ArrowRight"?1:-1) + CATS.length) % CATS.length; render(); tabs.children[cur].focus();
+  });
+  const cartEl = document.getElementById("cart"), empty = document.getElementById("empty");
+  const drawCart = () => {
+    const rows = [...cart].filter(([,q])=>q>0);
+    cartEl.innerHTML = rows.map(([n,q])=>`<li>${n}<span>× ${q}</span></li>`).join("");
+    empty.style.display = rows.length ? "none" : "block";
+  };
+  board.addEventListener("click", e => {
+    const b = e.target.closest("button[data-n]"); if (!b) return;
+    const n = b.dataset.n, q = Math.max(0, Math.min(20, (cart.get(n)||0) + +b.dataset.d));
+    cart.set(n, q); b.parentElement.querySelector("output").textContent = q; drawCart();
+    document.getElementById("msg").textContent = "";
+  });
+  render(); drawCart();
+
+  // horas de recogida
+  const times = ["Lo antes posible"]; for (let h=12; h<=16; h++) for (const m of ["00","30"]) times.push(`${h}:${m}`);
+  document.getElementById("o-time").innerHTML = times.map(t=>`<option>${t}</option>`).join("");
+
+  // enviar pedido
+  const send = document.getElementById("send");
+  send.addEventListener("click", e => {
+    const rows = [...cart].filter(([,q])=>q>0), msg = document.getElementById("msg");
+    if (!rows.length) { e.preventDefault(); msg.textContent = "Añade al menos un plato a tu pedido."; return; }
+    const name = document.getElementById("o-name").value.trim(), note = document.getElementById("o-note").value.trim();
+    const text = "¡Hola Santo Tupper! Quería hacer este encargo:\n" +
+      rows.map(([n,q])=>`• ${q} × ${n}`).join("\n") +
+      `\n\nRecogida: ${document.getElementById("o-time").value}` +
+      (name ? `\nA nombre de: ${name}` : "") + (note ? `\nObservaciones: ${note}` : "");
+    send.href = waLink(text); send.target = "_blank"; send.rel = "noopener";
+  });
+
+  // galería
+  const G = ["Plato del día","Potajes","Carnes","Pescados","Postres caseros","Nuestro mostrador"];
+  const gal = document.getElementById("gallery");
+  gal.innerHTML = G.map(t=>`<div class="ph"><div class="ph-in"><svg><use href="#i-img"/></svg><b>${t}</b><small>Insertar imagen</small></div></div>`).join("");
+  const step = d => { const f = gal.firstElementChild; gal.scrollBy({left:d*(f.offsetWidth+16), behavior:"smooth"}); };
+  document.getElementById("prev").addEventListener("click",()=>step(-1));
+  document.getElementById("next").addEventListener("click",()=>step(1));
+  gal.addEventListener("keydown", e => { if (e.key==="ArrowRight") step(1); if (e.key==="ArrowLeft") step(-1); });
+
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
